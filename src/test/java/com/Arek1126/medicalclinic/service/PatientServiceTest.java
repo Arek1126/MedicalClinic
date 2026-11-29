@@ -10,9 +10,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
-import org.mockito.Mock;
 import org.mockito.Mockito;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -37,7 +35,7 @@ public class PatientServiceTest {
     @Test
     void getPatients_DataCorrect_PatientsReturned(){
         //given
-        List<Patient> patients = List.of(new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01)), new Patient("antonin@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 02, 04)));
+        List<Patient> patients = List.of(new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1)), new Patient("antonin@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4)));
         when(patientRepository.findAll()).thenReturn(patients);
         //when
         List<PatientDTO> result = patientService.getAll();
@@ -56,7 +54,7 @@ public class PatientServiceTest {
     @Test
     void getByEmail_DataCorrect_PatientReturned(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         when(patientRepository.findByEmail("marek.kowalski@example.com")).thenReturn(Optional.of(patient));
         //when
         PatientDTO result = patientService.getByEmail("marek.kowalski@example.com");
@@ -71,7 +69,7 @@ public class PatientServiceTest {
     @Test
     void save_DataCorrect_PatientReturned(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         when(patientRepository.addPatient(patient)).thenReturn(Optional.of(patient));
         //when
         PatientDTO result = patientService.save(patient);
@@ -86,8 +84,8 @@ public class PatientServiceTest {
     @Test
     void modifyByEmail_DataCorrect_PatientReturned(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
-        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 02, 04));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4));
         when(patientRepository.modifyByEmail(patient.getEmail(), patientsNewData)).thenReturn(Optional.of(patientsNewData));
         //when
         PatientDTO result = patientService.modifyByEmail(patient.getEmail(), patientsNewData);
@@ -103,7 +101,7 @@ public class PatientServiceTest {
     @Test
     void findByEmail_PatientDoesNotExist_PatientNotFoundExceptionThrown(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         when(patientRepository.findByEmail(patient.getEmail())).thenReturn(Optional.empty());
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.getByEmail(patient.getEmail()));
@@ -113,7 +111,7 @@ public class PatientServiceTest {
     @Test
     void save_PatientAlreadyExists_PatientAlreadyExistsExceptionThrown(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         when(patientRepository.addPatient(patient)).thenReturn(Optional.empty());
         //when and then
         PatientAlreadyExistsException exception = Assertions.assertThrows(PatientAlreadyExistsException.class, () -> patientService.save(patient));
@@ -123,8 +121,8 @@ public class PatientServiceTest {
     @Test
     void modifyByEmail_PatientDoesNotExist_PatientNotFoundExceptionThrown(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
-        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 02, 04));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4));
         when(patientRepository.modifyByEmail(patient.getEmail(), patientsNewData)).thenReturn(Optional.empty());
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.modifyByEmail(patient.getEmail(), patientsNewData));
@@ -134,7 +132,7 @@ public class PatientServiceTest {
     @Test
     void deleteByEmail_PatientDoesNotExist_PatientNotFoundExceptionThrown(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         when(patientRepository.deleteByEmail(patient.getEmail())).thenReturn(false);
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.deleteByEmail(patient.getEmail()));
@@ -144,7 +142,7 @@ public class PatientServiceTest {
     @Test
     void changePassword_PatientDoesNotExist_PatientNotFoundExceptionThrown(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         String newPassword = "bcvw201";
         when(patientRepository.changePassword(patient.getEmail(), newPassword)).thenReturn(false);
         //when and then
@@ -155,7 +153,7 @@ public class PatientServiceTest {
     @Test
     void deleteByEmail_DataCorrect(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         when(patientRepository.deleteByEmail(patient.getEmail())).thenReturn(true);
         //when and then
         patientService.deleteByEmail(patient.getEmail());
@@ -165,7 +163,7 @@ public class PatientServiceTest {
     @Test
     void changePassword_DataCorrect(){
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,02, 01));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
         String newPassword = "bcvw201";
         when(patientRepository.changePassword(patient.getEmail(),newPassword)).thenReturn(true);
         //when and then
