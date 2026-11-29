@@ -11,6 +11,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mockito;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpStatus;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -106,6 +109,7 @@ public class PatientServiceTest {
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.getByEmail(patient.getEmail()));
         Assertions.assertEquals("Patient Not Found", exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -116,6 +120,7 @@ public class PatientServiceTest {
         //when and then
         PatientAlreadyExistsException exception = Assertions.assertThrows(PatientAlreadyExistsException.class, () -> patientService.save(patient));
         Assertions.assertEquals("Patient Already Exists", exception.getMessage());
+        Assertions.assertEquals(HttpStatus.CONFLICT, exception.getStatus());
     }
 
     @Test
@@ -127,6 +132,7 @@ public class PatientServiceTest {
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.modifyByEmail(patient.getEmail(), patientsNewData));
         Assertions.assertEquals("Patient Not Found", exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -137,6 +143,7 @@ public class PatientServiceTest {
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.deleteByEmail(patient.getEmail()));
         Assertions.assertEquals("Patient Not Found", exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -148,6 +155,7 @@ public class PatientServiceTest {
         //when and then
         PatientNotFoundException exception = Assertions.assertThrows(PatientNotFoundException.class, () -> patientService.changePassword(patient.getEmail(), newPassword));
         Assertions.assertEquals("Patient Not Found", exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -170,4 +178,5 @@ public class PatientServiceTest {
         patientService.changePassword(patient.getEmail(), newPassword);
         verify(patientRepository).changePassword(patient.getEmail(), newPassword);
     }
+
 }
