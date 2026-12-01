@@ -178,5 +178,4 @@ public class PatientServiceTest {
         patientService.changePassword(patient.getEmail(), newPassword);
         verify(patientRepository).changePassword(patient.getEmail(), newPassword);
     }
-
 }
