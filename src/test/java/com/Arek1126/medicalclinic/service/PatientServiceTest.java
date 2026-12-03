@@ -72,7 +72,7 @@ public class PatientServiceTest {
     void save_DataCorrect_PatientReturned(){
         //given
         Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
-        when(patientRepository.findByEmailIgnoreCase("marek.kowalski@example.com")).thenReturn(Optional.of(patient));
+        when(patientRepository.findByEmailIgnoreCase("marek.kowalski@example.com")).thenReturn(Optional.empty());
         when(patientRepository.save(patient)).thenReturn(patient);
         //when
         PatientDTO result = patientService.save(patient);
