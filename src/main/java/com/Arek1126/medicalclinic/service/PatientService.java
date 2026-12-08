@@ -22,33 +22,40 @@ public class PatientService {
     }
 
    public PatientDTO getByEmail(String email){
-        Patient patient = patientRepository.findByEmail(email)
+        Patient patient = patientRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(PatientNotFoundException::new);
         return patientMapper.toDTO(patient);
    }
 
    public PatientDTO save(Patient newPatient){
-        Patient patient = patientRepository.addPatient(newPatient)
-                .orElseThrow(PatientAlreadyExistsException::new);
-        return patientMapper.toDTO(patient);
-   }
+       if(patientRepository.findByEmailIgnoreCase(newPatient.getEmail()).isPresent()){
+           throw new PatientAlreadyExistsException();
+       }
+       else {
+           patientRepository.save(newPatient);
+           return patientMapper.toDTO(newPatient);
+       }
+    }
 
    public void deleteByEmail(String email){
-        if(!patientRepository.deleteByEmail(email)){
-            throw new PatientNotFoundException();
-        }
+       Patient patient = patientRepository.findByEmailIgnoreCase(email)
+                            .orElseThrow(PatientNotFoundException::new);
+        patientRepository.delete(patient);
    }
 
     public PatientDTO modifyByEmail(String email, Patient modifiedPatient){
-        Patient patient = patientRepository.modifyByEmail(email, modifiedPatient)
+        patientRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(PatientNotFoundException::new);
-        return patientMapper.toDTO(patient);
+        patientRepository.save(modifiedPatient);
+        return patientMapper.toDTO(modifiedPatient);
     }
 
     public void changePassword(String email, String newPassword){
-        if(!patientRepository.changePassword(email, newPassword)) {
-                throw new PatientNotFoundException();
-        }
+        Patient patient = patientRepository.findByEmailIgnoreCase(email).
+                orElseThrow(PatientNotFoundException::new);
+        patient.setPassword(newPassword);
+        patientRepository.save(patient);
+
     }
 
     private PatientDTO mapToDTO(Patient patient){

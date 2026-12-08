@@ -1,9 +1,9 @@
 package com.Arek1126.medicalclinic.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
+import org.antlr.v4.runtime.misc.NotNull;
+
 import java.time.LocalDate;
 
 @Getter
@@ -16,7 +16,7 @@ public class Patient {
 
     @Id
     @GeneratedValue
-    private Long id;
+    private long id;
     private String email;
     private String password;
     private String idCardNumber;
@@ -24,8 +24,13 @@ public class Patient {
     private String lastName;
     private String phoneNumber;
     private LocalDate birthday;
+    @OneToOne
+    @NonNull
+    @JoinColumn(name = "users", referencedColumnName = "user_id")
+    private User user;
 
-    public Patient(String email, String password, String idCardNumber, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
+    public Patient(String email, String password, String idCardNumber, String firstName, String lastName, String phoneNumber, LocalDate birthday, String username) {
+        this.user = new User(password,username);
         this.email = email;
         this.password = password;
         this.idCardNumber = idCardNumber;

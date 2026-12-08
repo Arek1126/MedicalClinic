@@ -2,7 +2,6 @@ package com.Arek1126.medicalclinic.controller;
 
 import com.Arek1126.medicalclinic.exception.PatientAlreadyExistsException;
 import com.Arek1126.medicalclinic.exception.PatientNotFoundException;
-import com.Arek1126.medicalclinic.mapper.PatientMapper;
 import com.Arek1126.medicalclinic.model.Patient;
 import com.Arek1126.medicalclinic.model.PatientDTO;
 import com.Arek1126.medicalclinic.service.PatientService;
@@ -80,7 +79,7 @@ public class PatientControllerTest {
     @Test
     void save_DataCorrect_ReturnsPatient() throws Exception {
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1), "marco");
         PatientDTO patientDTO = new PatientDTO("marek.kowalski@example.com",  "Marek", "Kowalski");
         when(service.save(patient)).thenReturn(patientDTO);
         //when and then
@@ -96,8 +95,7 @@ public class PatientControllerTest {
     @Test
     void save_PatientAlreadyExists_PatientAlreadyExistsExceptionThrown() throws Exception {
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
-        PatientDTO patientDTO = new PatientDTO("marek.kowalski@example.com",  "Marek", "Kowalski");
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1), "marco");
         when(service.save(patient)).thenThrow(new PatientAlreadyExistsException());
         //when and then
         mockMvc.perform(MockMvcRequestBuilders.post("/patients")
@@ -110,7 +108,7 @@ public class PatientControllerTest {
     @Test
     void deleteByEmail_DataCorrect_ReturnsNoContent() throws Exception {
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1), "marco");
         doNothing().when(service).deleteByEmail(patient.getEmail());
         //when and then
         mockMvc.perform(MockMvcRequestBuilders.delete("/patients/{email}", patient.getEmail()))
@@ -120,7 +118,7 @@ public class PatientControllerTest {
     @Test
     void deleteByEmail_PatientDoesNotExist_PatientNotFoundExceptionThrown() throws Exception {
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1), "marco");
         doThrow(new PatientNotFoundException()).when(service).deleteByEmail(patient.getEmail());
         //when and then
         mockMvc.perform(MockMvcRequestBuilders.delete("/patients/{email}", patient.getEmail()))
@@ -132,7 +130,7 @@ public class PatientControllerTest {
     void modifyByEmail_DataCorrect_PatientReturned() throws Exception {
         //given
         PatientDTO patientDTO = new PatientDTO("marek.kowalski@example.com",  "Antoni", "Nowak");
-        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4));
+        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4), "marco");
         when(service.modifyByEmail("marek.kowalski@example.com", patientsNewData)).thenReturn(patientDTO);
         //when and then
         mockMvc.perform(MockMvcRequestBuilders.put("/patients/{email}", patientDTO.getEmail())
@@ -148,7 +146,7 @@ public class PatientControllerTest {
     void modifyByEmail_PatientNotFound_PatientNotFoundExceptionThrown() throws Exception {
         //given
         PatientDTO patientDTO = new PatientDTO("marek.kowalski@example.com",  "Marek", "Kowalski");
-        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4));
+        Patient patientsNewData =  new Patient("marek.kowalski@example.com","mfd912","ZXC314", "Antoni", "Nowak", "192642721", LocalDate.of(1987, 2, 4), "marco");
         when(service.modifyByEmail(patientDTO.getEmail(), patientsNewData)).thenThrow(new PatientNotFoundException());
         //when and then
         mockMvc.perform(MockMvcRequestBuilders.put("/patients/{email}", patientDTO.getEmail())
@@ -160,7 +158,7 @@ public class PatientControllerTest {
     @Test
     void changePassword_DataCorrect_ReturnsNoContent() throws Exception {
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1), "marco");
         String newPassword = "bcvw201";
         doNothing().when(service).changePassword(patient.getEmail(), newPassword);
         //when and then
@@ -173,7 +171,7 @@ public class PatientControllerTest {
     @Test
     void changePassword_PatientNotFound_PatientNotFoundExceptionThrown() throws Exception {
         //given
-        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1));
+        Patient patient = new Patient("marek.kowalski@example.com", "342mfp", "GFH987", "Marek", "Kowalski", "239282435", LocalDate.of(1983,2, 1), "marco");
         String newPassword = "bcvw201";
         doThrow(new PatientNotFoundException()).when(service).changePassword(patient.getEmail(), newPassword);
         //when and then
